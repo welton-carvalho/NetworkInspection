@@ -310,3 +310,7 @@ Ao mudar a API pública, rode `./gradlew apiDump`. O sample liga a flag no `grad
 - Cronet, sockets, WebSocket frames e WebView não são capturados.
 - Módulos `dynamic-feature` não foram testados.
 - R8 só foi testado com o AGP 9.5.3.
+
+## Licença
+
+[Apache License 2.0](LICENSE)
