@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application>
+
+        <activity
+            android:name=".internal.ui.NetworkInspectorActivity"
+            android:exported="false"
+            android:label="@string/netinspect_app_label"
+            android:launchMode="singleTop"
+            android:theme="@style/netinspect_Theme" />
+
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="br.com.networkinspection.inspector.internal.NetworkInspectorInitializer"
+                android:value="androidx.startup" />
+        </provider>
+    </application>
+
+</manifest>

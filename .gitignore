@@ -1,0 +1,37 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Kotlin
+.kotlin/
+
+# Local configuration
+local.properties
+
+# IDE
+*.iml
+.idea/
+!.idea/codeStyles/
+!.idea/copyright/
+.fleet/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Android
+/captures
+.externalNativeBuild
+.cxx
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Signing / secrets
+*.jks
+*.keystore
+*.gpg
+secring.*

@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Network Inspector Sample</string>
+    <string name="weather_title">Clima (Open-Meteo)</string>
+    <string name="weather_city">Cidade</string>
+    <string name="weather_search">Buscar clima</string>
+    <string name="weather_trigger_error">Simular erro da API</string>
+    <string name="weather_open_inspector">Abrir inspector</string>
+    <string name="weather_details">Umidade %1$d%% · Vento %2$s km/h</string>
+</resources>

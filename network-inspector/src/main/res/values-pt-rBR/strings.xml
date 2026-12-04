@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netinspect_app_label">Network Inspector</string>
+    <string name="netinspect_fab_content_description">Abrir o Network Inspector</string>
+    <string name="netinspect_title">Network Inspector (%1$d)</string>
+    <string name="netinspect_clear">Limpar</string>
+    <string name="netinspect_empty">Nenhuma requisição capturada ainda.</string>
+    <string name="netinspect_status_pending">PENDENTE</string>
+    <string name="netinspect_status_failed">FALHOU</string>
+    <string name="netinspect_method">[%1$s]</string>
+    <string name="netinspect_duration">%1$d ms</string>
+    <string name="netinspect_request_headers">REQUEST HEADERS</string>
+    <string name="netinspect_request_body">REQUEST BODY</string>
+    <string name="netinspect_response_headers">RESPONSE HEADERS</string>
+    <string name="netinspect_response_body">RESPONSE BODY</string>
+    <string name="netinspect_error">ERRO</string>
+    <string name="netinspect_detail_title">Detalhes da requisição</string>
+    <string name="netinspect_detail_back">Voltar para a lista</string>
+    <string name="netinspect_detail_copy_curl">Copiar cURL</string>
+    <string name="netinspect_detail_copy">Copiar %1$s</string>
+    <string name="netinspect_detail_url">URL</string>
+    <string name="netinspect_search_placeholder">Buscar requisições</string>
+    <string name="netinspect_search_clear">Limpar busca</string>
+    <string name="netinspect_search_empty">Nenhuma requisição para a busca informada.</string>
+</resources>

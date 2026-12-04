@@ -1,0 +1,261 @@
+public abstract interface annotation class br/com/networkinspection/inspector/InternalNetworkInspectorApi : java/lang/annotation/Annotation {
+}
+
+public final class br/com/networkinspection/inspector/NetworkInspector {
+	public static final field $stable I
+	public static final field INSTANCE Lbr/com/networkinspection/inspector/NetworkInspector;
+	public final fun clear ()V
+	public final fun configure (Lkotlin/jvm/functions/Function1;)V
+	public final fun interceptor ()Lokhttp3/Interceptor;
+	public final fun isEnabled ()Z
+	public final fun launch (Landroid/content/Context;)V
+}
+
+public final class br/com/networkinspection/inspector/NetworkInspectorColors {
+	public static final field $stable I
+	public static final field Companion Lbr/com/networkinspection/inspector/NetworkInspectorColors$Companion;
+	public synthetic fun <init> (JJJJJJJJJJJJJJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-0d7_KjU ()J
+	public final fun component10-0d7_KjU ()J
+	public final fun component11-0d7_KjU ()J
+	public final fun component12-0d7_KjU ()J
+	public final fun component13-0d7_KjU ()J
+	public final fun component14-0d7_KjU ()J
+	public final fun component15-0d7_KjU ()J
+	public final fun component16-0d7_KjU ()J
+	public final fun component2-0d7_KjU ()J
+	public final fun component3-0d7_KjU ()J
+	public final fun component4-0d7_KjU ()J
+	public final fun component5-0d7_KjU ()J
+	public final fun component6-0d7_KjU ()J
+	public final fun component7-0d7_KjU ()J
+	public final fun component8-0d7_KjU ()J
+	public final fun component9-0d7_KjU ()J
+	public final fun copy-Q_H9qLU (JJJJJJJJJJJJJJJJ)Lbr/com/networkinspection/inspector/NetworkInspectorColors;
+	public static synthetic fun copy-Q_H9qLU$default (Lbr/com/networkinspection/inspector/NetworkInspectorColors;JJJJJJJJJJJJJJJJILjava/lang/Object;)Lbr/com/networkinspection/inspector/NetworkInspectorColors;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBackground-0d7_KjU ()J
+	public final fun getCodeBackground-0d7_KjU ()J
+	public final fun getError-0d7_KjU ()J
+	public final fun getFailure-0d7_KjU ()J
+	public final fun getOnBackground-0d7_KjU ()J
+	public final fun getOnCodeBackground-0d7_KjU ()J
+	public final fun getOnError-0d7_KjU ()J
+	public final fun getOnPrimary-0d7_KjU ()J
+	public final fun getOnSurface-0d7_KjU ()J
+	public final fun getOnSurfaceVariant-0d7_KjU ()J
+	public final fun getOutline-0d7_KjU ()J
+	public final fun getPending-0d7_KjU ()J
+	public final fun getPrimary-0d7_KjU ()J
+	public final fun getSuccess-0d7_KjU ()J
+	public final fun getSurface-0d7_KjU ()J
+	public final fun getSurfaceVariant-0d7_KjU ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class br/com/networkinspection/inspector/NetworkInspectorColors$Companion {
+	public final fun dark ()Lbr/com/networkinspection/inspector/NetworkInspectorColors;
+	public final fun light ()Lbr/com/networkinspection/inspector/NetworkInspectorColors;
+}
+
+public final class br/com/networkinspection/inspector/NetworkInspectorConfig {
+	public static final field $stable I
+	public final fun getCaptureUrlConnection ()Z
+	public final fun getEnabled ()Z
+	public final fun getMaxBodyBytes ()J
+	public final fun getMaxEntries ()I
+	public final fun getMaxTotalBodyBytes ()J
+	public final fun getRedactFields ()Ljava/util/Set;
+	public final fun getRedactHeaders ()Ljava/util/Set;
+	public final fun getRedactionMask ()Ljava/lang/String;
+	public final fun getSecureScreen ()Z
+	public final fun getTheme ()Lbr/com/networkinspection/inspector/NetworkInspectorThemeConfig;
+}
+
+public final class br/com/networkinspection/inspector/NetworkInspectorConfig$Builder {
+	public static final field $stable I
+	public final fun getCaptureUrlConnection ()Z
+	public final fun getEnabled ()Z
+	public final fun getMaxBodyBytes ()J
+	public final fun getMaxEntries ()I
+	public final fun getMaxTotalBodyBytes ()J
+	public final fun getRedactFields ()Ljava/util/Set;
+	public final fun getRedactHeaders ()Ljava/util/Set;
+	public final fun getRedactionMask ()Ljava/lang/String;
+	public final fun getSecureScreen ()Z
+	public final fun getTheme ()Lbr/com/networkinspection/inspector/NetworkInspectorThemeConfig;
+	public final fun setCaptureUrlConnection (Z)V
+	public final fun setEnabled (Z)V
+	public final fun setMaxBodyBytes (J)V
+	public final fun setMaxEntries (I)V
+	public final fun setMaxTotalBodyBytes (J)V
+	public final fun setRedactFields (Ljava/util/Set;)V
+	public final fun setRedactHeaders (Ljava/util/Set;)V
+	public final fun setRedactionMask (Ljava/lang/String;)V
+	public final fun setSecureScreen (Z)V
+	public final fun setTheme (Lbr/com/networkinspection/inspector/NetworkInspectorThemeConfig;)V
+}
+
+public final class br/com/networkinspection/inspector/NetworkInspectorDarkMode : java/lang/Enum {
+	public static final field Dark Lbr/com/networkinspection/inspector/NetworkInspectorDarkMode;
+	public static final field Light Lbr/com/networkinspection/inspector/NetworkInspectorDarkMode;
+	public static final field System Lbr/com/networkinspection/inspector/NetworkInspectorDarkMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lbr/com/networkinspection/inspector/NetworkInspectorDarkMode;
+	public static fun values ()[Lbr/com/networkinspection/inspector/NetworkInspectorDarkMode;
+}
+
+public final class br/com/networkinspection/inspector/NetworkInspectorFabSize {
+	public static final field $stable I
+	public static final field Companion Lbr/com/networkinspection/inspector/NetworkInspectorFabSize$Companion;
+	public synthetic fun <init> (FFLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-D9Ej5fM ()F
+	public final fun component2-D9Ej5fM ()F
+	public final fun copy-YgX7TsA (FF)Lbr/com/networkinspection/inspector/NetworkInspectorFabSize;
+	public static synthetic fun copy-YgX7TsA$default (Lbr/com/networkinspection/inspector/NetworkInspectorFabSize;FFILjava/lang/Object;)Lbr/com/networkinspection/inspector/NetworkInspectorFabSize;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContainer-D9Ej5fM ()F
+	public final fun getIcon-D9Ej5fM ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class br/com/networkinspection/inspector/NetworkInspectorFabSize$Companion {
+	public final fun getDefault ()Lbr/com/networkinspection/inspector/NetworkInspectorFabSize;
+	public final fun getExtraSmall ()Lbr/com/networkinspection/inspector/NetworkInspectorFabSize;
+	public final fun getLarge ()Lbr/com/networkinspection/inspector/NetworkInspectorFabSize;
+	public final fun getMedium ()Lbr/com/networkinspection/inspector/NetworkInspectorFabSize;
+	public final fun getSmall ()Lbr/com/networkinspection/inspector/NetworkInspectorFabSize;
+}
+
+public final class br/com/networkinspection/inspector/NetworkInspectorOverlayKt {
+	public static final fun NetworkInspectorOverlay (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Alignment;Lbr/com/networkinspection/inspector/NetworkInspectorThemeConfig;Lbr/com/networkinspection/inspector/NetworkInspectorFabSize;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class br/com/networkinspection/inspector/NetworkInspectorShapes {
+	public static final field $stable I
+	public static final field Companion Lbr/com/networkinspection/inspector/NetworkInspectorShapes$Companion;
+	public fun <init> (Landroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/graphics/Shape;)V
+	public final fun component1 ()Landroidx/compose/ui/graphics/Shape;
+	public final fun component2 ()Landroidx/compose/ui/graphics/Shape;
+	public final fun component3 ()Landroidx/compose/ui/graphics/Shape;
+	public final fun copy (Landroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/graphics/Shape;)Lbr/com/networkinspection/inspector/NetworkInspectorShapes;
+	public static synthetic fun copy$default (Lbr/com/networkinspection/inspector/NetworkInspectorShapes;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/graphics/Shape;ILjava/lang/Object;)Lbr/com/networkinspection/inspector/NetworkInspectorShapes;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLarge ()Landroidx/compose/ui/graphics/Shape;
+	public final fun getMedium ()Landroidx/compose/ui/graphics/Shape;
+	public final fun getSmall ()Landroidx/compose/ui/graphics/Shape;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class br/com/networkinspection/inspector/NetworkInspectorShapes$Companion {
+	public final fun default ()Lbr/com/networkinspection/inspector/NetworkInspectorShapes;
+}
+
+public final class br/com/networkinspection/inspector/NetworkInspectorSpacing {
+	public static final field $stable I
+	public static final field Companion Lbr/com/networkinspection/inspector/NetworkInspectorSpacing$Companion;
+	public synthetic fun <init> (FFFFFLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-D9Ej5fM ()F
+	public final fun component2-D9Ej5fM ()F
+	public final fun component3-D9Ej5fM ()F
+	public final fun component4-D9Ej5fM ()F
+	public final fun component5-D9Ej5fM ()F
+	public final fun copy-RyVG9vg (FFFFF)Lbr/com/networkinspection/inspector/NetworkInspectorSpacing;
+	public static synthetic fun copy-RyVG9vg$default (Lbr/com/networkinspection/inspector/NetworkInspectorSpacing;FFFFFILjava/lang/Object;)Lbr/com/networkinspection/inspector/NetworkInspectorSpacing;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getL-D9Ej5fM ()F
+	public final fun getM-D9Ej5fM ()F
+	public final fun getS-D9Ej5fM ()F
+	public final fun getXl-D9Ej5fM ()F
+	public final fun getXs-D9Ej5fM ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class br/com/networkinspection/inspector/NetworkInspectorSpacing$Companion {
+	public final fun default ()Lbr/com/networkinspection/inspector/NetworkInspectorSpacing;
+}
+
+public final class br/com/networkinspection/inspector/NetworkInspectorTheme {
+	public static final field $stable I
+	public static final field INSTANCE Lbr/com/networkinspection/inspector/NetworkInspectorTheme;
+	public final fun getColors (Landroidx/compose/runtime/Composer;I)Lbr/com/networkinspection/inspector/NetworkInspectorColors;
+	public final fun getShapes (Landroidx/compose/runtime/Composer;I)Lbr/com/networkinspection/inspector/NetworkInspectorShapes;
+	public final fun getSpacing (Landroidx/compose/runtime/Composer;I)Lbr/com/networkinspection/inspector/NetworkInspectorSpacing;
+	public final fun getTypography (Landroidx/compose/runtime/Composer;I)Lbr/com/networkinspection/inspector/NetworkInspectorTypography;
+}
+
+public final class br/com/networkinspection/inspector/NetworkInspectorThemeConfig {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Lbr/com/networkinspection/inspector/NetworkInspectorColors;Lbr/com/networkinspection/inspector/NetworkInspectorColors;Lbr/com/networkinspection/inspector/NetworkInspectorTypography;Lbr/com/networkinspection/inspector/NetworkInspectorShapes;Lbr/com/networkinspection/inspector/NetworkInspectorSpacing;Lbr/com/networkinspection/inspector/NetworkInspectorDarkMode;ZLkotlin/jvm/functions/Function3;)V
+	public synthetic fun <init> (Lbr/com/networkinspection/inspector/NetworkInspectorColors;Lbr/com/networkinspection/inspector/NetworkInspectorColors;Lbr/com/networkinspection/inspector/NetworkInspectorTypography;Lbr/com/networkinspection/inspector/NetworkInspectorShapes;Lbr/com/networkinspection/inspector/NetworkInspectorSpacing;Lbr/com/networkinspection/inspector/NetworkInspectorDarkMode;ZLkotlin/jvm/functions/Function3;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lbr/com/networkinspection/inspector/NetworkInspectorColors;
+	public final fun component2 ()Lbr/com/networkinspection/inspector/NetworkInspectorColors;
+	public final fun component3 ()Lbr/com/networkinspection/inspector/NetworkInspectorTypography;
+	public final fun component4 ()Lbr/com/networkinspection/inspector/NetworkInspectorShapes;
+	public final fun component5 ()Lbr/com/networkinspection/inspector/NetworkInspectorSpacing;
+	public final fun component6 ()Lbr/com/networkinspection/inspector/NetworkInspectorDarkMode;
+	public final fun component7 ()Z
+	public final fun component8 ()Lkotlin/jvm/functions/Function3;
+	public final fun copy (Lbr/com/networkinspection/inspector/NetworkInspectorColors;Lbr/com/networkinspection/inspector/NetworkInspectorColors;Lbr/com/networkinspection/inspector/NetworkInspectorTypography;Lbr/com/networkinspection/inspector/NetworkInspectorShapes;Lbr/com/networkinspection/inspector/NetworkInspectorSpacing;Lbr/com/networkinspection/inspector/NetworkInspectorDarkMode;ZLkotlin/jvm/functions/Function3;)Lbr/com/networkinspection/inspector/NetworkInspectorThemeConfig;
+	public static synthetic fun copy$default (Lbr/com/networkinspection/inspector/NetworkInspectorThemeConfig;Lbr/com/networkinspection/inspector/NetworkInspectorColors;Lbr/com/networkinspection/inspector/NetworkInspectorColors;Lbr/com/networkinspection/inspector/NetworkInspectorTypography;Lbr/com/networkinspection/inspector/NetworkInspectorShapes;Lbr/com/networkinspection/inspector/NetworkInspectorSpacing;Lbr/com/networkinspection/inspector/NetworkInspectorDarkMode;ZLkotlin/jvm/functions/Function3;ILjava/lang/Object;)Lbr/com/networkinspection/inspector/NetworkInspectorThemeConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDarkColors ()Lbr/com/networkinspection/inspector/NetworkInspectorColors;
+	public final fun getDarkMode ()Lbr/com/networkinspection/inspector/NetworkInspectorDarkMode;
+	public final fun getLightColors ()Lbr/com/networkinspection/inspector/NetworkInspectorColors;
+	public final fun getShapes ()Lbr/com/networkinspection/inspector/NetworkInspectorShapes;
+	public final fun getSpacing ()Lbr/com/networkinspection/inspector/NetworkInspectorSpacing;
+	public final fun getTypography ()Lbr/com/networkinspection/inspector/NetworkInspectorTypography;
+	public final fun getUseDynamicColor ()Z
+	public final fun getWrapper ()Lkotlin/jvm/functions/Function3;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class br/com/networkinspection/inspector/NetworkInspectorThemeKt {
+	public static final fun NetworkInspectorTheme (Lbr/com/networkinspection/inspector/NetworkInspectorThemeConfig;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class br/com/networkinspection/inspector/NetworkInspectorTypography {
+	public static final field $stable I
+	public static final field Companion Lbr/com/networkinspection/inspector/NetworkInspectorTypography$Companion;
+	public fun <init> (Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;)V
+	public final fun component1 ()Landroidx/compose/ui/text/TextStyle;
+	public final fun component2 ()Landroidx/compose/ui/text/TextStyle;
+	public final fun component3 ()Landroidx/compose/ui/text/TextStyle;
+	public final fun component4 ()Landroidx/compose/ui/text/TextStyle;
+	public final fun component5 ()Landroidx/compose/ui/text/TextStyle;
+	public final fun copy (Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;)Lbr/com/networkinspection/inspector/NetworkInspectorTypography;
+	public static synthetic fun copy$default (Lbr/com/networkinspection/inspector/NetworkInspectorTypography;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;ILjava/lang/Object;)Lbr/com/networkinspection/inspector/NetworkInspectorTypography;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBody ()Landroidx/compose/ui/text/TextStyle;
+	public final fun getCode ()Landroidx/compose/ui/text/TextStyle;
+	public final fun getLabel ()Landroidx/compose/ui/text/TextStyle;
+	public final fun getSubtitle ()Landroidx/compose/ui/text/TextStyle;
+	public final fun getTitle ()Landroidx/compose/ui/text/TextStyle;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class br/com/networkinspection/inspector/NetworkInspectorTypography$Companion {
+	public final fun default ()Lbr/com/networkinspection/inspector/NetworkInspectorTypography;
+}
+
+public final class br/com/networkinspection/inspector/hook/OkHttpHook {
+	public static final field $stable I
+	public static final field INSTANCE Lbr/com/networkinspection/inspector/hook/OkHttpHook;
+	public static final fun onClientBuilding (Lokhttp3/OkHttpClient$Builder;)V
+}
+
+public final class br/com/networkinspection/inspector/hook/UrlConnectionHook {
+	public static final field $stable I
+	public static final field INSTANCE Lbr/com/networkinspection/inspector/hook/UrlConnectionHook;
+	public static final fun openConnection (Ljava/net/URL;)Ljava/net/URLConnection;
+	public static final fun openConnection (Ljava/net/URL;Ljava/net/Proxy;)Ljava/net/URLConnection;
+	public static final fun openStream (Ljava/net/URL;)Ljava/io/InputStream;
+}
+
