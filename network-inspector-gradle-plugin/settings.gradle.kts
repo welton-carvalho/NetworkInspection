@@ -28,7 +28,7 @@ dependencyResolutionManagement {
 
 rootProject.name = "network-inspector-gradle-plugin"
 
-// Single source of truth: GROUP / VERSION_NAME / POM_* / nexus.* come from the ROOT gradle.properties.
+// Single source of truth: GROUP / VERSION_NAME / POM_* come from the ROOT gradle.properties.
 // They are exposed to the projects of this build as extra properties (gradle properties of this
 // build, -P and ORG_GRADLE_PROJECT_* still win, see build-logic `buildProperty`).
 val rootGradleProperties: Map<String, String> = Properties().apply {
@@ -37,7 +37,7 @@ val rootGradleProperties: Map<String, String> = Properties().apply {
 }.entries
     .associate { (key, value) -> key.toString() to value.toString() }
     .filterKeys { key ->
-        key == "GROUP" || key == "VERSION_NAME" || key.startsWith("POM_") || key.startsWith("nexus.")
+        key == "GROUP" || key == "VERSION_NAME" || key.startsWith("POM_")
     }
 
 gradle.beforeProject {

@@ -1,36 +1,41 @@
 # Network Inspector
 
-Inspetor de tráfego de rede dentro do app, para **apps Android em Jetpack Compose**. Um plugin Gradle
-instrumenta o bytecode (ASM) e captura **OkHttp** e **HttpURLConnection** sem alterar o código de rede do app.
+**English** | [Português](README.pt-BR.md)
 
-Uma única flag, `networkInspector.enabled`, decide se há captura. Ela vale para **qualquer build type**.
-Leia os [pontos de atenção](#pontos-de-atenção) antes de ligá-la em release.
+In-app network traffic inspector for **Android apps built with Jetpack Compose**. A Gradle plugin instruments
+the bytecode (ASM) and captures **OkHttp** and **HttpURLConnection** traffic without changes to your network code.
 
-- Lista, busca e detalhe das requisições (headers, bodies, status, duração) em um bottom sheet
-- Cópia de URL, headers, body e comando cURL
-- Headers e campos sensíveis mascarados antes de serem guardados
-- Botão flutuante arrastável, com tamanho e ícone configuráveis
-- Tema próprio, substituível pelo app
-- Dados somente em memória
+A single flag, `networkInspector.enabled`, decides whether anything is captured. It applies to **every build
+type**. Read [Things to watch out for](#things-to-watch-out-for) before turning it on in a release build.
 
-## Requisitos
+- Request list and details (headers, bodies, status, duration) in a bottom sheet, with search by URL, method and status
+- Copy URL, headers, body and cURL command
+- Sensitive headers and fields are masked before being stored
+- Draggable floating button with configurable size and icon
+- Its own theme, replaceable by the app
+- Data is kept in memory only
 
-| Item | Versão |
+> **Version 0.1.0 is not on Maven Central yet.** Until it is released, use it from your local Maven
+> repository: see [Trying it before the release](#trying-it-before-the-release).
+
+## Requirements
+
+| Item | Version |
 |---|---|
-| UI | Jetpack Compose (apps sem Compose não são suportados) |
+| UI | Jetpack Compose (apps without Compose are not supported) |
 | `minSdk` | 24 |
-| `compileSdk` | 37 |
-| Android Gradle Plugin | 9.5.3 (versões anteriores não testadas) |
-| OkHttp (opcional) | 5.x; 4.12 é compatível na API, mas não foi testado em execução |
+| `compileSdk` | 37.1 or newer |
+| Android Gradle Plugin | 9.5.3 (older versions are untested) |
+| OkHttp (optional) | 5.x; 4.12 is API compatible but has not been tested at runtime |
 
-## Instalação
+## Installation
 
-**1. Repositórios** (`settings.gradle.kts`):
+**1. Repositories**
 
 ```kotlin
+// settings.gradle.kts
 pluginManagement {
     repositories {
-        maven("https://SEU_NEXUS/repository/maven-public/")
         google()
         mavenCentral()
         gradlePluginPortal()
@@ -39,25 +44,25 @@ pluginManagement {
 
 dependencyResolutionManagement {
     repositories {
-        maven("https://SEU_NEXUS/repository/maven-public/")
         google()
         mavenCentral()
     }
 }
 ```
 
-**2. Plugin** (`app/build.gradle.kts`):
+**2. Plugin**
 
 ```kotlin
+// app/build.gradle.kts
 plugins {
     id("com.android.application")
-    id("io.github.welton-carvalho.networkinspection") version "0.1.0-SNAPSHOT"
+    id("io.github.welton-carvalho.networkinspection") version "0.1.0"
 }
 ```
 
-O plugin adiciona a lib ao app (não declare a dependência manualmente) e ela se inicializa sozinha.
+The plugin adds the library to the app (do not declare the dependency yourself), and the library initializes itself.
 
-**3. Ligue a flag** quando quiser capturar. Sem ela, tudo fica desligado.
+**3. Turn the flag on** when you want to capture. Without it, everything is off.
 
 ```properties
 # gradle.properties
@@ -65,19 +70,53 @@ networkInspector.enabled=true
 ```
 
 ```bash
-./gradlew assembleDebug -PnetworkInspector.enabled=true     # ou só para um build
+./gradlew assembleDebug -PnetworkInspector.enabled=true     # or for a single build
 ```
 
-| | `true` | `false` ou ausente |
+| | `true` | `false` or absent |
 |---|---|---|
-| Classes do app e dependências | instrumentadas | intocadas |
-| Captura, botão flutuante, `launch()`, atalho | ativos | desligados |
-| Código da lib no APK | presente | presente, inativo |
+| App and dependency classes | instrumented | untouched |
+| Capture, floating button, `launch()`, shortcut | active | off |
+| Library code in the APK | present | present, inactive |
 
-O plugin grava o valor no recurso `bool/netinspect_enabled`, que o runtime lê na inicialização.
-`configure { enabled = false }` pode desligar um build ligado, mas nada liga um build desligado.
+The plugin writes the value to the `bool/netinspect_enabled` resource, which the library reads at startup.
+`configure { enabled = false }` can turn an enabled build off, but nothing turns a disabled build on.
 
-### Opções do plugin
+### Trying it before the release
+
+Publish to your local Maven repository:
+
+```bash
+git clone https://github.com/welton-carvalho/NetworkInspection.git
+cd NetworkInspection
+./gradlew publishAllToMavenLocal
+```
+
+Then add `mavenLocal()` as the first repository of both blocks in your app:
+
+```kotlin
+// settings.gradle.kts
+pluginManagement {
+    repositories {
+        mavenLocal()
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositories {
+        mavenLocal()
+        google()
+        mavenCentral()
+    }
+}
+```
+
+Remove `mavenLocal()` once you move to the released version.
+
+### Plugin options
 
 ```kotlin
 networkInspector {
@@ -89,20 +128,30 @@ networkInspector {
 }
 ```
 
-| Opção | Padrão | Efeito |
+| Option | Default | Effect |
 |---|---|---|
-| `enabled` | `false` | A flag. A propriedade `networkInspector.enabled` tem prioridade |
-| `instrumentOkHttp` | `true` | Injeta o inspector em todo `OkHttpClient` |
-| `instrumentUrlConnection` | `true` | Redireciona `URL.openConnection()` e `openStream()` |
-| `excludePackages` | vazio | Pacotes que não são instrumentados. Excluir `okhttp3` desliga a captura do OkHttp |
-| `addRuntimeDependency` | `true` | Com `false`, declare a dependência manualmente |
+| `enabled` | `false` | The flag. The `networkInspector.enabled` property takes precedence |
+| `instrumentOkHttp` | `true` | Adds the inspector to every `OkHttpClient` |
+| `instrumentUrlConnection` | `true` | Redirects `URL.openConnection()` and `openStream()` |
+| `excludePackages` | empty | Packages that are not instrumented. Excluding `okhttp3` turns OkHttp capture off |
+| `addRuntimeDependency` | `true` | With `false`, declare the dependency yourself |
 
-### Sem o plugin
+These packages are never instrumented for `HttpURLConnection`: `kotlin`, `kotlinx`, `androidx`, `android`,
+`okio`, `com.google.android.gms` and `com.google.firebase`.
 
-Declare a dependência, ligue o recurso e adicione o interceptor nos clientes que quiser capturar:
+### Without the plugin
+
+Only the OkHttp clients you change are captured; `HttpURLConnection` is not.
 
 ```kotlin
-implementation("io.github.welton-carvalho:network-inspector:0.1.0-SNAPSHOT")
+// app/build.gradle.kts
+dependencies {
+    implementation("io.github.welton-carvalho:network-inspector:0.1.0")
+}
+```
+
+```kotlin
+import io.github.welton_carvalho.networkinspection.inspector.NetworkInspector
 
 val client = OkHttpClient.Builder()
     .addInterceptor(NetworkInspector.interceptor())
@@ -110,79 +159,63 @@ val client = OkHttpClient.Builder()
 ```
 
 ```xml
-<!-- res/values/netinspect.xml, apenas nos builds que devem capturar (ex.: src/debug) -->
-<bool name="netinspect_enabled">true</bool>
+<!-- app/src/debug/res/values/netinspect.xml: only in the builds that should capture -->
+<resources>
+    <bool name="netinspect_enabled">true</bool>
+</resources>
 ```
 
-## Pontos de atenção
+## Opening the inspector
 
-> **A flag ligada vale também para release.** É permitido (por exemplo, para uma build interna de
-> homologação), mas o build não avisa nem impede.
+All of these open the same bottom sheet:
 
-- **Nunca publique para usuários finais com a flag ligada.** Qualquer pessoa com o aparelho verá URLs,
-  headers e bodies, e poderá copiá-los.
-- **Não deixe `networkInspector.enabled=true` fixo** no `gradle.properties` versionado, no
-  `~/.gradle/gradle.properties` ou no ambiente do CI que gera o release. Prefira `-P` no build que precisa.
-- No CI de produção, passe `-PnetworkInspector.enabled=false` explicitamente.
-- **O mascaramento é por nome.** Cobre os headers de `redactHeaders` e, para os nomes de `redactFields`,
-  parâmetros de URL e campos JSON, form e multipart. Segredos no caminho da URL, em XML, texto livre, conteúdo
-  binário ou sob outros nomes, assim como dados pessoais, **aparecem sem máscara**.
-- Atribuir `redactHeaders` ou `redactFields` **substitui** a lista padrão. Use `redactFields + "cpf"`.
-- A tela do inspector bloqueia captura e gravação (`secureScreen`). O que é copiado é marcado como sensível,
-  o que esconde a prévia no Android 13+, mas o conteúdo continua na área de transferência.
-- O inspector copia os bodies enquanto são enviados e lidos, sem ler por conta própria. Em resposta de texto
-  sem `Content-Length`, o body só aparece depois que o app o lê.
-- Network interceptors do OkHttp recebem o body do request envolvido pelo inspector: testes como
-  `body is FormBody` falham neles com a flag ligada.
-- A instrumentação alcança também o tráfego de SDKs de terceiros.
-- Com a flag desligada nada é capturado, mas o código da lib continua no APK. Quem adicionar
-  `NetworkInspector.interceptor()` à mão não captura nada, pois o runtime está desligado.
-
-## Abrindo o inspector
-
-Todas as formas abrem o mesmo bottom sheet:
-
-- botão flutuante `NetworkInspectorOverlay()`
+- the `NetworkInspectorOverlay()` floating button
 - `NetworkInspector.launch(context)`
-- atalho no ícone do app (toque longo)
+- the app icon shortcut (long press)
 
-## Botão flutuante
+## Floating button
 
-Coloque o composable acima do conteúdo do app. Com a flag desligada ele não desenha nada.
+Place the composable above your app content. With the flag off it draws nothing. The default initial position is
+`Alignment.CenterStart`.
 
 ```kotlin
+import io.github.welton_carvalho.networkinspection.inspector.NetworkInspectorFabSize
+import io.github.welton_carvalho.networkinspection.inspector.NetworkInspectorOverlay
+
 Box(Modifier.fillMaxSize()) {
     AppContent()
     NetworkInspectorOverlay(
-        alignment = Alignment.BottomEnd,           // posição inicial; o usuário pode arrastar
+        alignment = Alignment.BottomEnd,           // initial position; the user can drag it
         fabSize = NetworkInspectorFabSize.Small,
-        fabIcon = { Icon(painterResource(R.drawable.meu_icone), contentDescription = null) },
+        fabIcon = { Icon(painterResource(R.drawable.my_icon), contentDescription = null) },
     )
 }
 ```
 
-| `fabSize` | Botão | Ícone |
+| `fabSize` | Button | Icon |
 |---|---|---|
 | `ExtraSmall` | 32dp | 18dp |
-| `Small` (padrão) | 40dp | 24dp |
+| `Small` (default) | 40dp | 24dp |
 | `Medium` | 56dp | 24dp |
 | `Large` | 80dp | 32dp |
 
-Tamanho livre: `NetworkInspectorFabSize(container = 28.dp, icon = 16.dp)`. A área de toque nunca é menor que 48dp.
+Any size works: `NetworkInspectorFabSize(container = 28.dp, icon = 16.dp)`. The touch target is never smaller than 48dp.
 
-### Trocando o ícone
+### Changing the icon
 
-- **Só no botão:** use `fabIcon`. O conteúdo ocupa `fabSize.icon` e herda a cor `onPrimary`.
-- **Sem código:** crie `res/drawable/ic_inspect.xml` no app. Ele substitui o da lib.
+- **Button only:** use `fabIcon`. The content takes `fabSize.icon` and inherits the `onPrimary` color.
+- **Without code:** create `res/drawable/ic_inspect.xml` in your app. It replaces the library one.
 
-> `ic_inspect` não tem o prefixo `netinspect_` dos demais recursos. Um drawable do app com esse nome,
-> mesmo que criado para outro fim, substitui o ícone do inspector.
+> `ic_inspect` lacks the `netinspect_` prefix of the other resources. An app drawable with that name, even if
+> meant for something else, replaces the inspector icon.
 
-## Configuração
+## Configuration
 
-Opcional, normalmente no `Application.onCreate`:
+Optional, usually in `Application.onCreate`:
 
 ```kotlin
+import io.github.welton_carvalho.networkinspection.inspector.NetworkInspector
+
 NetworkInspector.configure {
     maxEntries = 100
     redactHeaders = redactHeaders + "X-Api-Key"
@@ -190,28 +223,30 @@ NetworkInspector.configure {
 }
 ```
 
-| Propriedade | Padrão |
+| Property | Default |
 |---|---|
 | `enabled` | `true` |
 | `maxEntries` | 200 |
-| `maxBodyBytes` | 512 KB por body |
+| `maxBodyBytes` | 512 KB per body |
 | `maxTotalBodyBytes` | 16 MB |
 | `redactHeaders` | `Authorization`, `Proxy-Authorization`, `Cookie`, `Set-Cookie` |
-| `redactFields` | `password`, `passwd`, `pwd`, `senha`, `pin`, `cvv`, `card_number`, `secret`, `client_secret`, `token`, `access_token`, `refresh_token`, `id_token`, `auth`, `api_key`, `signature`, `sig` (ignora maiúsculas, `_` e `-`) |
+| `redactFields` | `password`, `passwd`, `pwd`, `senha`, `pin`, `cvv`, `card_number`, `secret`, `client_secret`, `token`, `access_token`, `refresh_token`, `id_token`, `auth`, `api_key`, `signature`, `sig` (case, `_` and `-` are ignored) |
 | `redactionMask` | `██` |
 | `captureUrlConnection` | `true` |
-| `secureScreen` | `true` (bloqueia captura e gravação de tela do inspector) |
+| `secureScreen` | `true` (blocks screenshots and screen recording of the inspector) |
 | `theme` | `NetworkInspectorThemeConfig()` |
 
-Também há `NetworkInspector.isEnabled` e `NetworkInspector.clear()`.
+There are also `NetworkInspector.isEnabled` and `NetworkInspector.clear()`.
 
-## Tema
+## Theme
 
-O inspector não depende de nenhum design system. Há três níveis de customização:
+The inspector does not depend on any design system. There are three levels of customization.
 
-**1. Tokens:** parta de `light()` / `dark()` e sobrescreva com `copy()`.
+**1. Tokens:** start from `light()` / `dark()` and override with `copy()`.
 
 ```kotlin
+import io.github.welton_carvalho.networkinspection.inspector.*
+
 NetworkInspector.configure {
     theme = NetworkInspectorThemeConfig(
         lightColors = NetworkInspectorColors.light().copy(primary = Color(0xFF00696D)),
@@ -219,98 +254,63 @@ NetworkInspector.configure {
         typography = NetworkInspectorTypography.default(),
         shapes = NetworkInspectorShapes.default(),
         spacing = NetworkInspectorSpacing.default(),
-        darkMode = NetworkInspectorDarkMode.System,   // ou Light / Dark
+        darkMode = NetworkInspectorDarkMode.System,   // or Light / Dark
         useDynamicColor = false,                      // Material You, Android 12+
     )
 }
 ```
 
-**2. Por tela:** `NetworkInspectorOverlay(theme = meuTema)` vale só para o overlay.
+**2. Per screen:** `NetworkInspectorOverlay(theme = myTheme)` applies to that overlay only.
 
-**3. Design system do app:** `wrapper` envolve a UI do inspector. Os componentes leem os tokens do
-inspector, então chame `NetworkInspectorTheme` dentro dele com tokens derivados do seu tema:
+**3. Your design system:** `wrapper` wraps the inspector UI. Its components read the inspector tokens, so call
+`NetworkInspectorTheme` inside it with tokens derived from your theme:
 
 ```kotlin
 theme = NetworkInspectorThemeConfig(
     wrapper = { content ->
-        MeuDesignSystemTheme {
-            val colors = NetworkInspectorColors.light().copy(primary = MeuTema.colors.primary)
+        MyDesignSystemTheme {
+            val colors = NetworkInspectorColors.light().copy(primary = MyTheme.colors.primary)
             NetworkInspectorTheme(NetworkInspectorThemeConfig(lightColors = colors), content)
         }
     },
 )
 ```
 
-## Publicação no Nexus
+## Things to watch out for
 
-Configure em `~/.gradle/gradle.properties` (nunca no repositório):
+> **The flag also applies to release builds.** This is allowed (for an internal QA build, for example), but the
+> build neither warns nor stops you.
 
-```properties
-nexus.releasesUrl=https://SEU_NEXUS/repository/maven-releases/
-nexus.snapshotsUrl=https://SEU_NEXUS/repository/maven-snapshots/
-nexusUsername=...
-nexusPassword=...
-```
+- **Never ship to end users with the flag on.** Anyone holding the device can see and copy URLs, headers and bodies.
+- **Do not leave `networkInspector.enabled=true`** in a committed `gradle.properties`, in
+  `~/.gradle/gradle.properties` or in the CI environment that builds releases. Prefer `-P` on the build that needs it.
+- In production CI, pass `-PnetworkInspector.enabled=false` explicitly.
+- **Masking is by name.** It covers the `redactHeaders` headers and, for the `redactFields` names, URL parameters
+  and JSON, form and multipart fields. Secrets in the URL path, in XML, free text, binary content or under other
+  names, as well as personal data, **show up unmasked**.
+- Assigning `redactHeaders` or `redactFields` **replaces** the default list. Use `redactFields + "cpf"`.
+- Copied content is flagged as sensitive, which hides the preview on Android 13+, but it stays in the clipboard.
+- Bodies are copied as they are sent and read; the inspector never reads them on its own. A request body shows up
+  when the response arrives or the call fails. A text response without `Content-Length` shows up only after the
+  app reads it.
+- OkHttp network interceptors receive the request body wrapped by the inspector: checks such as
+  `body is FormBody` fail there while the flag is on.
+- Instrumentation also reaches the traffic of third party SDKs.
+- Traffic sent before `androidx.startup` runs is not captured. If your app removes that initializer, the
+  inspector stays off.
+- With the flag off nothing is captured, but the library code stays in the APK.
 
-No CI, as credenciais podem vir de `ORG_GRADLE_PROJECT_nexusUsername` e `ORG_GRADLE_PROJECT_nexusPassword`,
-e as URLs de `-Pnexus.releasesUrl=...` / `-Pnexus.snapshotsUrl=...`.
+## Known limitations
 
-Antes da primeira publicação, revise no `gradle.properties` da raiz:
+- Kotlin's `URL.readText()` / `readBytes()` and `url::openStream` references are not captured.
+- Cronet, raw sockets, WebSocket frames and WebView are not captured.
+- `dynamic-feature` modules are untested.
+- R8 has only been tested with AGP 9.5.3.
 
-- `GROUP` e `VERSION_NAME` (versões `-SNAPSHOT` vão para o repositório de snapshots)
-- campos `POM_*`, que hoje têm valores de exemplo, incluindo a licença
+## Contributing
 
-```bash
-./gradlew publishAllToMavenLocal   # teste local em ~/.m2
-./gradlew publishAllToNexus        # runtime e plugin
-```
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-A assinatura dos artefatos só é feita se `signingInMemoryKey` estiver definida.
-
-## Publicação no Maven Central
-
-Exige um namespace verificado no [Central Portal](https://central.sonatype.com) e uma chave GPG.
-Em `~/.gradle/gradle.properties` (nunca no repositório):
-
-```properties
-mavenCentralUsername=USUARIO_DO_TOKEN
-mavenCentralPassword=SENHA_DO_TOKEN
-signingInMemoryKeyPassword=SENHA_DA_CHAVE
-```
-
-```bash
-export ORG_GRADLE_PROJECT_signingInMemoryKey="$(gpg --export-secret-keys --armor SEU_KEY_ID)"
-./gradlew publishAllToMavenCentral
-```
-
-O envio não é liberado sozinho: confira e publique em
-[Deployments](https://central.sonatype.com/publishing/deployments).
-
-## Desenvolvimento
-
-| Módulo | Conteúdo |
-|---|---|
-| `network-inspector` | runtime e UI em Compose |
-| `network-inspector-gradle-plugin` | plugin `io.github.welton-carvalho.networkinspection` (build incluído) |
-| `build-logic` | convention plugins |
-| `r8-smoke` | app sem OkHttp compilado com R8, para validar o build do consumidor |
-| `sample` | app de clima com a API gratuita [Open-Meteo](https://open-meteo.com) |
-
-```bash
-./gradlew :sample:installDebug
-./gradlew testDebugUnitTest :network-inspector-gradle-plugin:test apiCheck
-./gradlew :r8-smoke:check      # R8 em um app sem OkHttp
-```
-
-Ao mudar a API pública, rode `./gradlew apiDump`. O sample liga a flag no `gradle.properties` da raiz.
-
-## Limitações conhecidas
-
-- `URL.readText()` / `readBytes()` do Kotlin e referências `url::openStream` não são capturadas.
-- Cronet, sockets, WebSocket frames e WebView não são capturados.
-- Módulos `dynamic-feature` não foram testados.
-- R8 só foi testado com o AGP 9.5.3.
-
-## Licença
+## License
 
 [Apache License 2.0](LICENSE)

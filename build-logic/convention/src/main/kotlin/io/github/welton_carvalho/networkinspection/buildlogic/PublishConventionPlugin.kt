@@ -7,10 +7,7 @@ import com.vanniktech.maven.publish.MavenPublishBaseExtension
 import com.vanniktech.maven.publish.SourcesJar
 import org.gradle.api.Plugin
 import org.gradle.api.Project
-import org.gradle.api.artifacts.repositories.PasswordCredentials
-import org.gradle.api.publish.PublishingExtension
 import org.gradle.kotlin.dsl.configure
-import org.gradle.kotlin.dsl.credentials
 
 /**
  * `networkinspector.publish`
@@ -20,17 +17,11 @@ import org.gradle.kotlin.dsl.credentials
  * Coordinates: `GROUP` / `VERSION_NAME` (root gradle.properties), artifactId = `POM_ARTIFACT_ID`
  * (module gradle.properties) or the project name.
  *
- * Repository `nexus`:
- * - url: `nexus.snapshotsUrl` when the version ends with `-SNAPSHOT`, otherwise `nexus.releasesUrl`
- * - credentials: `nexusUsername` / `nexusPassword` (gradle properties or `ORG_GRADLE_PROJECT_nexusUsername`...)
- * - `nexus.allowInsecure=true` allows plain http.
- *
  * Maven Central: credentials `mavenCentralUsername` / `mavenCentralPassword` (Central Portal user token).
  *
  * Signing only happens when `signingInMemoryKey` is present. Maven Central rejects unsigned releases.
  *
- * Tasks: `publishToMavenLocal`, `publishAllPublicationsToNexusRepository`,
- * `publishToMavenCentral`.
+ * Tasks: `publishToMavenLocal`, `publishToMavenCentral`.
  */
 public class PublishConventionPlugin : Plugin<Project> {
     override fun apply(target: Project): Unit = with(target) {
@@ -68,25 +59,6 @@ public class PublishConventionPlugin : Plugin<Project> {
                 configure(GradlePlugin(javadocJar = javadocJar, sourcesJar = SourcesJar.Sources()))
             }
         }
-
-        val isSnapshot = versionName.endsWith("-SNAPSHOT")
-        val repositoryUrl = if (isSnapshot) {
-            buildProperty("nexus.snapshotsUrl") ?: DEFAULT_SNAPSHOTS_URL
-        } else {
-            buildProperty("nexus.releasesUrl") ?: DEFAULT_RELEASES_URL
-        }
-        val allowInsecure = buildProperty("nexus.allowInsecure").toBoolean()
-
-        extensions.configure<PublishingExtension> {
-            repositories {
-                maven {
-                    name = "nexus"
-                    url = uri(repositoryUrl)
-                    isAllowInsecureProtocol = allowInsecure
-                    credentials(PasswordCredentials::class)
-                }
-            }
-        }
     }
 
     private fun MavenPublishBaseExtension.configurePom(project: Project, artifactId: String) {
@@ -120,11 +92,7 @@ public class PublishConventionPlugin : Plugin<Project> {
         }
     }
 
-    private fun String?.toBoolean(): Boolean = this?.trim()?.lowercase() == "true"
-
     private companion object {
         const val DEFAULT_URL = "https://example.com/network-inspector"
-        const val DEFAULT_RELEASES_URL = "https://nexus.example.com/repository/maven-releases/"
-        const val DEFAULT_SNAPSHOTS_URL = "https://nexus.example.com/repository/maven-snapshots/"
     }
 }

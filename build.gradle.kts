@@ -11,13 +11,6 @@ plugins {
 private val publishedModules = listOf(":network-inspector")
 private val gradlePluginBuild = gradle.includedBuild("network-inspector-gradle-plugin")
 
-tasks.register("publishAllToNexus") {
-    group = "publishing"
-    description = "Publishes runtime and the Gradle plugin to the 'nexus' Maven repository."
-    dependsOn(publishedModules.map { "$it:publishAllPublicationsToNexusRepository" })
-    dependsOn(gradlePluginBuild.task(":publishAllPublicationsToNexusRepository"))
-}
-
 tasks.register("publishAllToMavenCentral") {
     group = "publishing"
     description = "Uploads runtime and the Gradle plugin to the Maven Central Portal."
