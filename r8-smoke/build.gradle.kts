@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "br.com.networkinspection.r8smoke"
+    namespace = "io.github.welton_carvalho.networkinspection.r8smoke"
     compileSdk {
         version = release(libs.versions.compileSdk.get().toInt()) {
             minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
@@ -14,7 +14,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "br.com.networkinspection.r8smoke"
+        applicationId = "io.github.welton_carvalho.networkinspection.r8smoke"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = 1

@@ -17,7 +17,7 @@
             android:exported="false"
             tools:node="merge">
             <meta-data
-                android:name="br.com.networkinspection.inspector.internal.NetworkInspectorInitializer"
+                android:name="io.github.welton_carvalho.networkinspection.inspector.internal.NetworkInspectorInitializer"
                 android:value="androidx.startup" />
         </provider>
     </application>

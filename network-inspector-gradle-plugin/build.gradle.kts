@@ -88,7 +88,7 @@ gradlePlugin {
     plugins {
         register("networkInspector") {
             id = "io.github.welton-carvalho.networkinspection"
-            implementationClass = "br.com.networkinspection.gradle.NetworkInspectorPlugin"
+            implementationClass = "io.github.welton_carvalho.networkinspection.gradle.NetworkInspectorPlugin"
             displayName = "Network Inspector"
             description = "Instruments OkHttp and HttpURLConnection with ASM to feed the Network Inspector."
         }
@@ -134,7 +134,7 @@ abstract class GenerateBuildConfigTask : DefaultTask() {
 }
 
 val generateBuildConfig = tasks.register<GenerateBuildConfigTask>("generateBuildConfig") {
-    packageName.set("br.com.networkinspection.gradle")
+    packageName.set("io.github.welton_carvalho.networkinspection.gradle")
     groupId.set(project.group.toString())
     versionName.set(project.version.toString())
     runtimeArtifact.set("network-inspector")

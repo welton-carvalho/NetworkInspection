@@ -2,7 +2,7 @@ plugins {
     `kotlin-dsl`
 }
 
-group = "br.com.networkinspection.buildlogic"
+group = "io.github.welton_carvalho.networkinspection.buildlogic"
 
 java {
     toolchain.languageVersion.set(JavaLanguageVersion.of(libs.versions.jvmToolchain.get().toInt()))
@@ -32,19 +32,19 @@ gradlePlugin {
     plugins {
         register("androidLibrary") {
             id = libs.plugins.networkinspector.android.library.get().pluginId
-            implementationClass = "br.com.networkinspection.buildlogic.AndroidLibraryConventionPlugin"
+            implementationClass = "io.github.welton_carvalho.networkinspection.buildlogic.AndroidLibraryConventionPlugin"
         }
         register("androidCompose") {
             id = libs.plugins.networkinspector.android.compose.get().pluginId
-            implementationClass = "br.com.networkinspection.buildlogic.AndroidComposeConventionPlugin"
+            implementationClass = "io.github.welton_carvalho.networkinspection.buildlogic.AndroidComposeConventionPlugin"
         }
         register("publish") {
             id = libs.plugins.networkinspector.publish.get().pluginId
-            implementationClass = "br.com.networkinspection.buildlogic.PublishConventionPlugin"
+            implementationClass = "io.github.welton_carvalho.networkinspection.buildlogic.PublishConventionPlugin"
         }
         register("quality") {
             id = libs.plugins.networkinspector.quality.get().pluginId
-            implementationClass = "br.com.networkinspection.buildlogic.QualityConventionPlugin"
+            implementationClass = "io.github.welton_carvalho.networkinspection.buildlogic.QualityConventionPlugin"
         }
     }
 }

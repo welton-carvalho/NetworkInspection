@@ -1,9 +1,9 @@
-public abstract interface annotation class br/com/networkinspection/inspector/InternalNetworkInspectorApi : java/lang/annotation/Annotation {
+public abstract interface annotation class io/github/welton_carvalho/networkinspection/inspector/InternalNetworkInspectorApi : java/lang/annotation/Annotation {
 }
 
-public final class br/com/networkinspection/inspector/NetworkInspector {
+public final class io/github/welton_carvalho/networkinspection/inspector/NetworkInspector {
 	public static final field $stable I
-	public static final field INSTANCE Lbr/com/networkinspection/inspector/NetworkInspector;
+	public static final field INSTANCE Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspector;
 	public final fun clear ()V
 	public final fun configure (Lkotlin/jvm/functions/Function1;)V
 	public final fun interceptor ()Lokhttp3/Interceptor;
@@ -11,9 +11,9 @@ public final class br/com/networkinspection/inspector/NetworkInspector {
 	public final fun launch (Landroid/content/Context;)V
 }
 
-public final class br/com/networkinspection/inspector/NetworkInspectorColors {
+public final class io/github/welton_carvalho/networkinspection/inspector/NetworkInspectorColors {
 	public static final field $stable I
-	public static final field Companion Lbr/com/networkinspection/inspector/NetworkInspectorColors$Companion;
+	public static final field Companion Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorColors$Companion;
 	public synthetic fun <init> (JJJJJJJJJJJJJJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1-0d7_KjU ()J
 	public final fun component10-0d7_KjU ()J
@@ -31,8 +31,8 @@ public final class br/com/networkinspection/inspector/NetworkInspectorColors {
 	public final fun component7-0d7_KjU ()J
 	public final fun component8-0d7_KjU ()J
 	public final fun component9-0d7_KjU ()J
-	public final fun copy-Q_H9qLU (JJJJJJJJJJJJJJJJ)Lbr/com/networkinspection/inspector/NetworkInspectorColors;
-	public static synthetic fun copy-Q_H9qLU$default (Lbr/com/networkinspection/inspector/NetworkInspectorColors;JJJJJJJJJJJJJJJJILjava/lang/Object;)Lbr/com/networkinspection/inspector/NetworkInspectorColors;
+	public final fun copy-Q_H9qLU (JJJJJJJJJJJJJJJJ)Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorColors;
+	public static synthetic fun copy-Q_H9qLU$default (Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorColors;JJJJJJJJJJJJJJJJILjava/lang/Object;)Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorColors;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getBackground-0d7_KjU ()J
 	public final fun getCodeBackground-0d7_KjU ()J
@@ -54,12 +54,12 @@ public final class br/com/networkinspection/inspector/NetworkInspectorColors {
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class br/com/networkinspection/inspector/NetworkInspectorColors$Companion {
-	public final fun dark ()Lbr/com/networkinspection/inspector/NetworkInspectorColors;
-	public final fun light ()Lbr/com/networkinspection/inspector/NetworkInspectorColors;
+public final class io/github/welton_carvalho/networkinspection/inspector/NetworkInspectorColors$Companion {
+	public final fun dark ()Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorColors;
+	public final fun light ()Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorColors;
 }
 
-public final class br/com/networkinspection/inspector/NetworkInspectorConfig {
+public final class io/github/welton_carvalho/networkinspection/inspector/NetworkInspectorConfig {
 	public static final field $stable I
 	public final fun getCaptureUrlConnection ()Z
 	public final fun getEnabled ()Z
@@ -70,10 +70,10 @@ public final class br/com/networkinspection/inspector/NetworkInspectorConfig {
 	public final fun getRedactHeaders ()Ljava/util/Set;
 	public final fun getRedactionMask ()Ljava/lang/String;
 	public final fun getSecureScreen ()Z
-	public final fun getTheme ()Lbr/com/networkinspection/inspector/NetworkInspectorThemeConfig;
+	public final fun getTheme ()Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorThemeConfig;
 }
 
-public final class br/com/networkinspection/inspector/NetworkInspectorConfig$Builder {
+public final class io/github/welton_carvalho/networkinspection/inspector/NetworkInspectorConfig$Builder {
 	public static final field $stable I
 	public final fun getCaptureUrlConnection ()Z
 	public final fun getEnabled ()Z
@@ -84,7 +84,7 @@ public final class br/com/networkinspection/inspector/NetworkInspectorConfig$Bui
 	public final fun getRedactHeaders ()Ljava/util/Set;
 	public final fun getRedactionMask ()Ljava/lang/String;
 	public final fun getSecureScreen ()Z
-	public final fun getTheme ()Lbr/com/networkinspection/inspector/NetworkInspectorThemeConfig;
+	public final fun getTheme ()Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorThemeConfig;
 	public final fun setCaptureUrlConnection (Z)V
 	public final fun setEnabled (Z)V
 	public final fun setMaxBodyBytes (J)V
@@ -94,26 +94,26 @@ public final class br/com/networkinspection/inspector/NetworkInspectorConfig$Bui
 	public final fun setRedactHeaders (Ljava/util/Set;)V
 	public final fun setRedactionMask (Ljava/lang/String;)V
 	public final fun setSecureScreen (Z)V
-	public final fun setTheme (Lbr/com/networkinspection/inspector/NetworkInspectorThemeConfig;)V
+	public final fun setTheme (Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorThemeConfig;)V
 }
 
-public final class br/com/networkinspection/inspector/NetworkInspectorDarkMode : java/lang/Enum {
-	public static final field Dark Lbr/com/networkinspection/inspector/NetworkInspectorDarkMode;
-	public static final field Light Lbr/com/networkinspection/inspector/NetworkInspectorDarkMode;
-	public static final field System Lbr/com/networkinspection/inspector/NetworkInspectorDarkMode;
+public final class io/github/welton_carvalho/networkinspection/inspector/NetworkInspectorDarkMode : java/lang/Enum {
+	public static final field Dark Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorDarkMode;
+	public static final field Light Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorDarkMode;
+	public static final field System Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorDarkMode;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lbr/com/networkinspection/inspector/NetworkInspectorDarkMode;
-	public static fun values ()[Lbr/com/networkinspection/inspector/NetworkInspectorDarkMode;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorDarkMode;
+	public static fun values ()[Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorDarkMode;
 }
 
-public final class br/com/networkinspection/inspector/NetworkInspectorFabSize {
+public final class io/github/welton_carvalho/networkinspection/inspector/NetworkInspectorFabSize {
 	public static final field $stable I
-	public static final field Companion Lbr/com/networkinspection/inspector/NetworkInspectorFabSize$Companion;
+	public static final field Companion Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorFabSize$Companion;
 	public synthetic fun <init> (FFLkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1-D9Ej5fM ()F
 	public final fun component2-D9Ej5fM ()F
-	public final fun copy-YgX7TsA (FF)Lbr/com/networkinspection/inspector/NetworkInspectorFabSize;
-	public static synthetic fun copy-YgX7TsA$default (Lbr/com/networkinspection/inspector/NetworkInspectorFabSize;FFILjava/lang/Object;)Lbr/com/networkinspection/inspector/NetworkInspectorFabSize;
+	public final fun copy-YgX7TsA (FF)Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorFabSize;
+	public static synthetic fun copy-YgX7TsA$default (Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorFabSize;FFILjava/lang/Object;)Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorFabSize;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getContainer-D9Ej5fM ()F
 	public final fun getIcon-D9Ej5fM ()F
@@ -121,27 +121,27 @@ public final class br/com/networkinspection/inspector/NetworkInspectorFabSize {
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class br/com/networkinspection/inspector/NetworkInspectorFabSize$Companion {
-	public final fun getDefault ()Lbr/com/networkinspection/inspector/NetworkInspectorFabSize;
-	public final fun getExtraSmall ()Lbr/com/networkinspection/inspector/NetworkInspectorFabSize;
-	public final fun getLarge ()Lbr/com/networkinspection/inspector/NetworkInspectorFabSize;
-	public final fun getMedium ()Lbr/com/networkinspection/inspector/NetworkInspectorFabSize;
-	public final fun getSmall ()Lbr/com/networkinspection/inspector/NetworkInspectorFabSize;
+public final class io/github/welton_carvalho/networkinspection/inspector/NetworkInspectorFabSize$Companion {
+	public final fun getDefault ()Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorFabSize;
+	public final fun getExtraSmall ()Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorFabSize;
+	public final fun getLarge ()Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorFabSize;
+	public final fun getMedium ()Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorFabSize;
+	public final fun getSmall ()Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorFabSize;
 }
 
-public final class br/com/networkinspection/inspector/NetworkInspectorOverlayKt {
-	public static final fun NetworkInspectorOverlay (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Alignment;Lbr/com/networkinspection/inspector/NetworkInspectorThemeConfig;Lbr/com/networkinspection/inspector/NetworkInspectorFabSize;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+public final class io/github/welton_carvalho/networkinspection/inspector/NetworkInspectorOverlayKt {
+	public static final fun NetworkInspectorOverlay (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Alignment;Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorThemeConfig;Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorFabSize;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 }
 
-public final class br/com/networkinspection/inspector/NetworkInspectorShapes {
+public final class io/github/welton_carvalho/networkinspection/inspector/NetworkInspectorShapes {
 	public static final field $stable I
-	public static final field Companion Lbr/com/networkinspection/inspector/NetworkInspectorShapes$Companion;
+	public static final field Companion Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorShapes$Companion;
 	public fun <init> (Landroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/graphics/Shape;)V
 	public final fun component1 ()Landroidx/compose/ui/graphics/Shape;
 	public final fun component2 ()Landroidx/compose/ui/graphics/Shape;
 	public final fun component3 ()Landroidx/compose/ui/graphics/Shape;
-	public final fun copy (Landroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/graphics/Shape;)Lbr/com/networkinspection/inspector/NetworkInspectorShapes;
-	public static synthetic fun copy$default (Lbr/com/networkinspection/inspector/NetworkInspectorShapes;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/graphics/Shape;ILjava/lang/Object;)Lbr/com/networkinspection/inspector/NetworkInspectorShapes;
+	public final fun copy (Landroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/graphics/Shape;)Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorShapes;
+	public static synthetic fun copy$default (Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorShapes;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/graphics/Shape;ILjava/lang/Object;)Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorShapes;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getLarge ()Landroidx/compose/ui/graphics/Shape;
 	public final fun getMedium ()Landroidx/compose/ui/graphics/Shape;
@@ -150,21 +150,21 @@ public final class br/com/networkinspection/inspector/NetworkInspectorShapes {
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class br/com/networkinspection/inspector/NetworkInspectorShapes$Companion {
-	public final fun default ()Lbr/com/networkinspection/inspector/NetworkInspectorShapes;
+public final class io/github/welton_carvalho/networkinspection/inspector/NetworkInspectorShapes$Companion {
+	public final fun default ()Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorShapes;
 }
 
-public final class br/com/networkinspection/inspector/NetworkInspectorSpacing {
+public final class io/github/welton_carvalho/networkinspection/inspector/NetworkInspectorSpacing {
 	public static final field $stable I
-	public static final field Companion Lbr/com/networkinspection/inspector/NetworkInspectorSpacing$Companion;
+	public static final field Companion Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorSpacing$Companion;
 	public synthetic fun <init> (FFFFFLkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1-D9Ej5fM ()F
 	public final fun component2-D9Ej5fM ()F
 	public final fun component3-D9Ej5fM ()F
 	public final fun component4-D9Ej5fM ()F
 	public final fun component5-D9Ej5fM ()F
-	public final fun copy-RyVG9vg (FFFFF)Lbr/com/networkinspection/inspector/NetworkInspectorSpacing;
-	public static synthetic fun copy-RyVG9vg$default (Lbr/com/networkinspection/inspector/NetworkInspectorSpacing;FFFFFILjava/lang/Object;)Lbr/com/networkinspection/inspector/NetworkInspectorSpacing;
+	public final fun copy-RyVG9vg (FFFFF)Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorSpacing;
+	public static synthetic fun copy-RyVG9vg$default (Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorSpacing;FFFFFILjava/lang/Object;)Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorSpacing;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getL-D9Ej5fM ()F
 	public final fun getM-D9Ej5fM ()F
@@ -175,62 +175,62 @@ public final class br/com/networkinspection/inspector/NetworkInspectorSpacing {
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class br/com/networkinspection/inspector/NetworkInspectorSpacing$Companion {
-	public final fun default ()Lbr/com/networkinspection/inspector/NetworkInspectorSpacing;
+public final class io/github/welton_carvalho/networkinspection/inspector/NetworkInspectorSpacing$Companion {
+	public final fun default ()Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorSpacing;
 }
 
-public final class br/com/networkinspection/inspector/NetworkInspectorTheme {
+public final class io/github/welton_carvalho/networkinspection/inspector/NetworkInspectorTheme {
 	public static final field $stable I
-	public static final field INSTANCE Lbr/com/networkinspection/inspector/NetworkInspectorTheme;
-	public final fun getColors (Landroidx/compose/runtime/Composer;I)Lbr/com/networkinspection/inspector/NetworkInspectorColors;
-	public final fun getShapes (Landroidx/compose/runtime/Composer;I)Lbr/com/networkinspection/inspector/NetworkInspectorShapes;
-	public final fun getSpacing (Landroidx/compose/runtime/Composer;I)Lbr/com/networkinspection/inspector/NetworkInspectorSpacing;
-	public final fun getTypography (Landroidx/compose/runtime/Composer;I)Lbr/com/networkinspection/inspector/NetworkInspectorTypography;
+	public static final field INSTANCE Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorTheme;
+	public final fun getColors (Landroidx/compose/runtime/Composer;I)Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorColors;
+	public final fun getShapes (Landroidx/compose/runtime/Composer;I)Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorShapes;
+	public final fun getSpacing (Landroidx/compose/runtime/Composer;I)Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorSpacing;
+	public final fun getTypography (Landroidx/compose/runtime/Composer;I)Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorTypography;
 }
 
-public final class br/com/networkinspection/inspector/NetworkInspectorThemeConfig {
+public final class io/github/welton_carvalho/networkinspection/inspector/NetworkInspectorThemeConfig {
 	public static final field $stable I
 	public fun <init> ()V
-	public fun <init> (Lbr/com/networkinspection/inspector/NetworkInspectorColors;Lbr/com/networkinspection/inspector/NetworkInspectorColors;Lbr/com/networkinspection/inspector/NetworkInspectorTypography;Lbr/com/networkinspection/inspector/NetworkInspectorShapes;Lbr/com/networkinspection/inspector/NetworkInspectorSpacing;Lbr/com/networkinspection/inspector/NetworkInspectorDarkMode;ZLkotlin/jvm/functions/Function3;)V
-	public synthetic fun <init> (Lbr/com/networkinspection/inspector/NetworkInspectorColors;Lbr/com/networkinspection/inspector/NetworkInspectorColors;Lbr/com/networkinspection/inspector/NetworkInspectorTypography;Lbr/com/networkinspection/inspector/NetworkInspectorShapes;Lbr/com/networkinspection/inspector/NetworkInspectorSpacing;Lbr/com/networkinspection/inspector/NetworkInspectorDarkMode;ZLkotlin/jvm/functions/Function3;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Lbr/com/networkinspection/inspector/NetworkInspectorColors;
-	public final fun component2 ()Lbr/com/networkinspection/inspector/NetworkInspectorColors;
-	public final fun component3 ()Lbr/com/networkinspection/inspector/NetworkInspectorTypography;
-	public final fun component4 ()Lbr/com/networkinspection/inspector/NetworkInspectorShapes;
-	public final fun component5 ()Lbr/com/networkinspection/inspector/NetworkInspectorSpacing;
-	public final fun component6 ()Lbr/com/networkinspection/inspector/NetworkInspectorDarkMode;
+	public fun <init> (Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorColors;Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorColors;Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorTypography;Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorShapes;Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorSpacing;Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorDarkMode;ZLkotlin/jvm/functions/Function3;)V
+	public synthetic fun <init> (Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorColors;Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorColors;Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorTypography;Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorShapes;Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorSpacing;Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorDarkMode;ZLkotlin/jvm/functions/Function3;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorColors;
+	public final fun component2 ()Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorColors;
+	public final fun component3 ()Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorTypography;
+	public final fun component4 ()Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorShapes;
+	public final fun component5 ()Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorSpacing;
+	public final fun component6 ()Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorDarkMode;
 	public final fun component7 ()Z
 	public final fun component8 ()Lkotlin/jvm/functions/Function3;
-	public final fun copy (Lbr/com/networkinspection/inspector/NetworkInspectorColors;Lbr/com/networkinspection/inspector/NetworkInspectorColors;Lbr/com/networkinspection/inspector/NetworkInspectorTypography;Lbr/com/networkinspection/inspector/NetworkInspectorShapes;Lbr/com/networkinspection/inspector/NetworkInspectorSpacing;Lbr/com/networkinspection/inspector/NetworkInspectorDarkMode;ZLkotlin/jvm/functions/Function3;)Lbr/com/networkinspection/inspector/NetworkInspectorThemeConfig;
-	public static synthetic fun copy$default (Lbr/com/networkinspection/inspector/NetworkInspectorThemeConfig;Lbr/com/networkinspection/inspector/NetworkInspectorColors;Lbr/com/networkinspection/inspector/NetworkInspectorColors;Lbr/com/networkinspection/inspector/NetworkInspectorTypography;Lbr/com/networkinspection/inspector/NetworkInspectorShapes;Lbr/com/networkinspection/inspector/NetworkInspectorSpacing;Lbr/com/networkinspection/inspector/NetworkInspectorDarkMode;ZLkotlin/jvm/functions/Function3;ILjava/lang/Object;)Lbr/com/networkinspection/inspector/NetworkInspectorThemeConfig;
+	public final fun copy (Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorColors;Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorColors;Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorTypography;Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorShapes;Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorSpacing;Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorDarkMode;ZLkotlin/jvm/functions/Function3;)Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorThemeConfig;
+	public static synthetic fun copy$default (Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorThemeConfig;Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorColors;Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorColors;Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorTypography;Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorShapes;Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorSpacing;Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorDarkMode;ZLkotlin/jvm/functions/Function3;ILjava/lang/Object;)Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorThemeConfig;
 	public fun equals (Ljava/lang/Object;)Z
-	public final fun getDarkColors ()Lbr/com/networkinspection/inspector/NetworkInspectorColors;
-	public final fun getDarkMode ()Lbr/com/networkinspection/inspector/NetworkInspectorDarkMode;
-	public final fun getLightColors ()Lbr/com/networkinspection/inspector/NetworkInspectorColors;
-	public final fun getShapes ()Lbr/com/networkinspection/inspector/NetworkInspectorShapes;
-	public final fun getSpacing ()Lbr/com/networkinspection/inspector/NetworkInspectorSpacing;
-	public final fun getTypography ()Lbr/com/networkinspection/inspector/NetworkInspectorTypography;
+	public final fun getDarkColors ()Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorColors;
+	public final fun getDarkMode ()Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorDarkMode;
+	public final fun getLightColors ()Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorColors;
+	public final fun getShapes ()Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorShapes;
+	public final fun getSpacing ()Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorSpacing;
+	public final fun getTypography ()Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorTypography;
 	public final fun getUseDynamicColor ()Z
 	public final fun getWrapper ()Lkotlin/jvm/functions/Function3;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class br/com/networkinspection/inspector/NetworkInspectorThemeKt {
-	public static final fun NetworkInspectorTheme (Lbr/com/networkinspection/inspector/NetworkInspectorThemeConfig;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+public final class io/github/welton_carvalho/networkinspection/inspector/NetworkInspectorThemeKt {
+	public static final fun NetworkInspectorTheme (Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorThemeConfig;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 }
 
-public final class br/com/networkinspection/inspector/NetworkInspectorTypography {
+public final class io/github/welton_carvalho/networkinspection/inspector/NetworkInspectorTypography {
 	public static final field $stable I
-	public static final field Companion Lbr/com/networkinspection/inspector/NetworkInspectorTypography$Companion;
+	public static final field Companion Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorTypography$Companion;
 	public fun <init> (Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;)V
 	public final fun component1 ()Landroidx/compose/ui/text/TextStyle;
 	public final fun component2 ()Landroidx/compose/ui/text/TextStyle;
 	public final fun component3 ()Landroidx/compose/ui/text/TextStyle;
 	public final fun component4 ()Landroidx/compose/ui/text/TextStyle;
 	public final fun component5 ()Landroidx/compose/ui/text/TextStyle;
-	public final fun copy (Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;)Lbr/com/networkinspection/inspector/NetworkInspectorTypography;
-	public static synthetic fun copy$default (Lbr/com/networkinspection/inspector/NetworkInspectorTypography;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;ILjava/lang/Object;)Lbr/com/networkinspection/inspector/NetworkInspectorTypography;
+	public final fun copy (Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;)Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorTypography;
+	public static synthetic fun copy$default (Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorTypography;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;ILjava/lang/Object;)Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorTypography;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getBody ()Landroidx/compose/ui/text/TextStyle;
 	public final fun getCode ()Landroidx/compose/ui/text/TextStyle;
@@ -241,19 +241,19 @@ public final class br/com/networkinspection/inspector/NetworkInspectorTypography
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class br/com/networkinspection/inspector/NetworkInspectorTypography$Companion {
-	public final fun default ()Lbr/com/networkinspection/inspector/NetworkInspectorTypography;
+public final class io/github/welton_carvalho/networkinspection/inspector/NetworkInspectorTypography$Companion {
+	public final fun default ()Lio/github/welton_carvalho/networkinspection/inspector/NetworkInspectorTypography;
 }
 
-public final class br/com/networkinspection/inspector/hook/OkHttpHook {
+public final class io/github/welton_carvalho/networkinspection/inspector/hook/OkHttpHook {
 	public static final field $stable I
-	public static final field INSTANCE Lbr/com/networkinspection/inspector/hook/OkHttpHook;
+	public static final field INSTANCE Lio/github/welton_carvalho/networkinspection/inspector/hook/OkHttpHook;
 	public static final fun onClientBuilding (Lokhttp3/OkHttpClient$Builder;)V
 }
 
-public final class br/com/networkinspection/inspector/hook/UrlConnectionHook {
+public final class io/github/welton_carvalho/networkinspection/inspector/hook/UrlConnectionHook {
 	public static final field $stable I
-	public static final field INSTANCE Lbr/com/networkinspection/inspector/hook/UrlConnectionHook;
+	public static final field INSTANCE Lio/github/welton_carvalho/networkinspection/inspector/hook/UrlConnectionHook;
 	public static final fun openConnection (Ljava/net/URL;)Ljava/net/URLConnection;
 	public static final fun openConnection (Ljava/net/URL;Ljava/net/Proxy;)Ljava/net/URLConnection;
 	public static final fun openStream (Ljava/net/URL;)Ljava/io/InputStream;

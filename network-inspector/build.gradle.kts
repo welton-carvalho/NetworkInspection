@@ -6,13 +6,13 @@ plugins {
 }
 
 android {
-    namespace = "br.com.networkinspection.inspector"
+    namespace = "io.github.welton_carvalho.networkinspection.inspector"
     resourcePrefix = "netinspect_"
 }
 
 // Compose emits public `ComposableSingletons` classes for internal files: they are not API.
 tasks.withType<kotlinx.validation.KotlinApiBuildTask>().configureEach {
-    ignoredPackages.add("br.com.networkinspection.inspector.internal")
+    ignoredPackages.add("io.github.welton_carvalho.networkinspection.inspector.internal")
 }
 
 dependencies {
